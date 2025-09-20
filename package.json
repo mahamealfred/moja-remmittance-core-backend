@@ -1,0 +1,45 @@
+{
+  "name": "core-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:*\"",
+    "dev:api-gateway": "cd packages/api-gateway && npm run dev",
+    "dev:auth-service": "cd packages/auth-service && npm run dev",
+    "dev:user-service": "cd packages/user-service && npm run dev",
+    "dev:wallet-service": "cd packages/wallet-service && npm run dev",
+    "dev:transaction-service": "cd packages/transaction-service && npm run dev",
+    "dev:fx-service": "cd packages/fx-service && npm run dev",
+    "dev:notification-service": "cd packages/notification-service && npm run dev",
+    "dev:compliance-service": "cd packages/compliance-service && npm run dev",
+    "build": "lerna run build",
+    "start": "lerna run start",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "dotenv": "^17.2.2",
+    "helmet": "^8.1.0",
+    "kafka": "^0.2.3",
+    "kafkajs": "^2.2.4",
+    "lerna": "^8.2.4",
+    "pg": "^8.16.3",
+    "typeorm": "^0.3.27"
+  },
+  "workspaces": [
+    "packages/*",
+    "shared/*"
+  ],
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}
